@@ -27,5 +27,5 @@
 
 (advice-add 'newsticker-treeview-quit :after 'wigmacs/close-newsticker)
 
-(provide 'newsticker-config)
+(provide 'init-newsticker)
 ;;; init-newsticker.el ends here

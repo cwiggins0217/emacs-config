@@ -1,5 +1,10 @@
 ;;; init.el --- Modular configuration, setup elpaca -*- lexical-binding: t; -*-
 ;; supported target: emacs 30+, gui emacs
+;;(setq native-comp-speed 3)
+;;(native-compile-async "/usr/lib/emacs/30.2/native-lisp" 'recursively)
+;;(setq native-comp-compiler-options '("-march=znver3" "-Ofast" "-g0" "-fno-finite-math-only" "-fgraphite-identity" "-floop-nest-optimize" "-fdevirtualize-at-ltrans" "-fipa-pta" "-fno-semantic-interposition" "-flto=auto" "-fuse-linker-plugin"))
+;;(setq native-comp-driver-options '("-march=znver3" "-Ofast" "-g0" "-fno-finite-math-only" "-fgraphite-identity" "-floop-nest-optimize" "-fdevirtualize-at-ltrans" "-fipa-pta" "-fno-semantic-interposition" "-flto=auto" "-fuse-linker-plugin"))
+
 (setq user-full-name (or user-full-name "Christopher Wiggins"))
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
 
@@ -46,6 +51,7 @@
 (elpaca elpaca-use-package (elpaca-use-package-mode))
 (elpaca-wait)
 (require 'use-package)
+(setq use-package-compute-statistics t)
 ;; ensure compat and transient is available... most packages don't work without this
 (elpaca compat)
 (elpaca transient)
@@ -63,6 +69,12 @@
 (require 'init-development)
 (require 'init-newsticker)
 
+;; have tramp respect existing ssh connection-sharing config
+(with-eval-after-load 'tramp
+  (setq tramp-default-method "ssh"
+        tramp-use-connection-share nil
+        tramp-verbose 3))
+
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (add-hook 'elpaca-after-init-hook
 	  (lambda () (load custom-file 'noerror)))
@@ -77,6 +89,5 @@
 
 (setq desktop-save 'if-exists)
 (desktop-save-mode 1)
-
 
 ;;; init.el ends here

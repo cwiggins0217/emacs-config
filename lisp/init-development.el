@@ -85,7 +85,7 @@
         (alist-get 'sh-mode apheleia-mode-alist) 'shfmt
         (alist-get 'bash-ts-mode apheleia-mode-alist) 'shfmt
         (alist-get 'cperl-mode apheleia-mode-alist) 'perltidy))
-                   
+                  
 (defun my/dev-compile ()
   "Prompt for a project-aware compile command."
   (interactive)
