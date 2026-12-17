@@ -52,3 +52,4 @@
   (org-agenda-finalize . org-modern-agenda))
 
 (provide 'init-org)
+;;; init-org.el ends here

@@ -10,13 +10,10 @@
 (global-display-line-numbers-mode -1)
 (show-paren-mode 1)
 
-(add-to-list 'custom-theme-load-path "~/.emacs.d/themes/")
-(load-theme 'afterhours t)
-
-;; (use-package zenburn-theme
-;;   :ensure t
-;;   :init
-;;  (load-theme 'zenburn t))
+(use-package au-themes
+  :ensure t
+  :init
+ (load-theme 'au-parchment-night t))
 
 (use-package rainbow-delimiters
   :ensure t
